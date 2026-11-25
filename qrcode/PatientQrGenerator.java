@@ -29,7 +29,7 @@ import java.util.ArrayList;
 public class PatientQrGenerator {
 
     // URL de l'endpoint JSON exposé par PatientController.findAll()
-    private static final String API_PATIENTS_URL = "http://localhost:8085/Hopital/api/patients";
+    private static final String API_PATIENTS_URL = "http://localhost:8085/Hopital_Framework/api/patients";
     
     // URL encodée dans chaque QR Code
     private static final String QR_TARGET_BASE_URL = "http://localhost:77/patients/";
