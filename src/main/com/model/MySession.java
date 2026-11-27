@@ -1,4 +1,4 @@
-package main.com.util;
+package main.com.model;
 
 import javax.servlet.http.HttpSession;
 import java.util.Enumeration;

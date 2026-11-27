@@ -1,4 +1,4 @@
-package main.com.util;
+package main.com.model;
 
 public class VerbUrl {
     private String url; 

@@ -1,5 +1,7 @@
 package main.com.util;
 
+import main.com.model.*;
+
 import javax.servlet.ServletContext;
 import javax.servlet.ServletContextEvent;
 import javax.servlet.ServletContextListener;

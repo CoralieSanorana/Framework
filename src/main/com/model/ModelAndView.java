@@ -1,4 +1,4 @@
-package main.com.util;
+package main.com.model;
 
 import java.util.HashMap;
 import java.util.Map;

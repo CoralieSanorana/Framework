@@ -1,5 +1,7 @@
 package main.com.util;
 
+import main.com.model.*;
+
 import javax.servlet.http.HttpServletRequest;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;

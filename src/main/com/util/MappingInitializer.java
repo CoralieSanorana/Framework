@@ -1,6 +1,7 @@
 package main.com.util;
 
 import main.com.annotation.*;
+import main.com.model.*;
 
 import javax.servlet.ServletException;
 import java.lang.reflect.Method;
