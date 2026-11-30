@@ -27,6 +27,8 @@ public class FrontServlet extends HttpServlet {
     private String prefixe;
     private String suffixe;
     private String authorisationKey;
+    private String defaultURL;
+
 
     @Override
     public void init(ServletConfig config) throws ServletException {
@@ -53,6 +55,7 @@ public class FrontServlet extends HttpServlet {
         this.suffixe = config.getInitParameter("suffixe");
         this.authorisationKey = config.getInitParameter("authorisation");
         this.classMap = new HashMap<>();
+        this.defaultURL = config.getInitParameter("defaultURL");;
 
         System.out.println("[Framework] prefixe = " + prefixe);
         System.out.println("[Framework] suffixe = " + suffixe);
@@ -69,14 +72,19 @@ public class FrontServlet extends HttpServlet {
         String contextPath  = request.getContextPath();
         String requestedUrl = request.getRequestURI().substring(contextPath.length());
 
+        // if (requestedUrl.equals("/") || requestedUrl.isEmpty()) {
+        //     response.setContentType("application/json;charset=UTF-8");
+        //     Map<String, String> mappings = new HashMap<>();
+        //     for (VerbUrl cle : urlMappingMap.keySet()) {
+        //         mappings.put(cle.toString(), urlMappingMap.get(cle).toString());
+        //     }
+        //     Gson gson = new Gson();
+        //     out.print(gson.toJson(mappings));
+        //     return;
+        // }
         if (requestedUrl.equals("/") || requestedUrl.isEmpty()) {
-            response.setContentType("application/json;charset=UTF-8");
-            Map<String, String> mappings = new HashMap<>();
-            for (VerbUrl cle : urlMappingMap.keySet()) {
-                mappings.put(cle.toString(), urlMappingMap.get(cle).toString());
-            }
-            Gson gson = new Gson();
-            out.print(gson.toJson(mappings));
+            String target = this.defaultURL.startsWith("/") ? this.defaultURL : "/" + this.defaultURL;
+            response.sendRedirect(contextPath + target);
             return;
         }
 
