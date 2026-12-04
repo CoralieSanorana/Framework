@@ -82,6 +82,7 @@ public class FrontServlet extends HttpServlet {
         //     out.print(gson.toJson(mappings));
         //     return;
         // }
+
         if (requestedUrl.equals("/") || requestedUrl.isEmpty()) {
             String target = this.defaultURL.startsWith("/") ? this.defaultURL : "/" + this.defaultURL;
             response.sendRedirect(contextPath + target);
@@ -180,6 +181,8 @@ public class FrontServlet extends HttpServlet {
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 out.println("Erreur : " + e.getMessage());
                 e.printStackTrace();
+                String msg = (e.getMessage() != null) ? e.getMessage() : e.getClass().getName();
+                out.println("Erreur : " + msg);
             }
             return;
         }

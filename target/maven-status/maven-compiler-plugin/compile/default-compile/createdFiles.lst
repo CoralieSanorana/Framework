@@ -1,0 +1,16 @@
+main\com\model\VerbUrl.class
+main\com\model\MySession.class
+main\com\util\SpringContextHolder.class
+main\com\annotation\UrlMapping.class
+main\com\util\PackageScanner.class
+main\com\annotation\Controller.class
+main\com\util\SpringBootAppConfig.class
+main\com\model\ModelAndView.class
+main\com\servlet\FrontServlet.class
+main\com\annotation\RestAPI.class
+main\com\model\FileUpload.class
+main\com\util\MappingInitializer.class
+main\com\annotation\Autorisation.class
+main\com\util\Binder.class
+main\com\util\FrameworkContextListener.class
+main\com\model\Mapping.class
