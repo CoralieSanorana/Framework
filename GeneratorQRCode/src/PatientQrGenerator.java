@@ -229,4 +229,24 @@ public class PatientQrGenerator {
                 : detecterIpLocalePc();
         return "http://" + ip + ":" + QR_PORT + QR_PATH_PREFIX;
     }
+
+    public static String genererQRCodePatient(int id) {
+        Path qrPath = construireCheminQrCode(id);
+        if (Files.exists(qrPath)) {
+            System.out.println("[QR] Deja existant pour patient #" + id + " -> " + qrPath);
+            return qrPath.toString();
+        }
+
+        String qrTargetBaseUrl = construireBaseUrlQr(null);
+        String contenuQr = qrTargetBaseUrl + id;
+        try {
+            genererEtStockerQrCode(contenuQr, qrPath);
+            System.out.println("[QR] Genere pour patient #" + id + " (" + contenuQr + ") -> " + qrPath);
+            return qrPath.toString();
+        } catch (Exception e) {
+            System.err.println("[QR][ERREUR] Echec generation QR Code pour patient #" + id + " : " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
 }
